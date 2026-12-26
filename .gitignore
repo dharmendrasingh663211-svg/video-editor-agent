@@ -1,0 +1,11 @@
+# videos and render output (keep on Drive, not in git)
+*.mp4
+*.mov
+*.wav
+*.m4a
+index.html
+snaps/
+.home/
+.hyperframes/
+node_modules/
+.env
