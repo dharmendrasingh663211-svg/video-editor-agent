@@ -24,8 +24,13 @@ k=int(0.35*SR); sm=np.convolve(speech,np.ones(k)/k,'same')
 gain=0.16*(1-0.55*np.clip(sm*1.5,0,1))   # music lower under speech
 mus=mus*gain[:,None]
 out=np.stack([voice,voice],1)+mus
-sfx={n:rd(W+'audio/%s.wav'%n) for n in ['whoosh','cash','pop','rise']}
-vol={'whoosh':0.18,'cash':0.22,'pop':0.14,'rise':0.16}
+import subprocess
+def ld(fn):
+    b=subprocess.run(['ffmpeg','-v','error','-i',fn,'-ac','2','-ar','48000','-f','f32le','-'],capture_output=True).stdout
+    x=np.frombuffer(b,np.float32).reshape(-1,2); return x/np.max(np.abs(x))*0.8
+A=R+'assets/sfx/'
+sfx={'whoosh':ld(A+'maximize_006.wav'),'pop':ld(A+'drop_002.wav'),'soft':ld(A+'drop_003.wav'),'cash':ld(A+'confirmation_001.wav')}
+vol={'whoosh':0.30,'pop':0.22,'soft':0.22,'cash':0.20}
 for t,n in json.load(open(R+'sfx.json')):
     i=int(t*SR); s=sfx[n]*vol[n]; j=min(N,i+len(s)); out[i:j]+=s[:j-i]
 pk=np.max(np.abs(out)); out=out/pk*0.95 if pk>0.95 else out

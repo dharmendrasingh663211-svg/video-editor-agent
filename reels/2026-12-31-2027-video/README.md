@@ -20,3 +20,9 @@ ffmpeg -i src.mov -i overlay.mov -i mix_ln.wav -filter_complex_script tools/cut_
   -color_primaries bt2020 -color_trc arib-std-b67 -colorspace bt2020nc -c:a aac -b:a 192k final.mp4
 ```
 (Paths inside tools/*.py point at the working folder used when this was made; adjust before reuse.)
+
+## v2 (reference-reel style)
+- Captions: black pill, bold caps, one yellow keyword; short 2-4 word phrases.
+- Big Anton words behind the person (`back/` layer + person mask from MediaPipe selfie segmenter, `tools/mask.py`).
+- Fluent Emoji 3D icons (MIT) and white chips/cards on the front layer; front is rendered in 4 slices (`front_p*.html`).
+- SFX: Kenney Interface Sounds (CC0) in `assets/sfx/`. Layers composited with `tools/composite_filter.txt`.
