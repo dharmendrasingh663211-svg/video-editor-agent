@@ -253,7 +253,7 @@ def page(hs, js, path, dur=None, key='tl'):
     dur = L if dur is None else dur
     html = f'''<!doctype html>
 <html lang="hi" data-resolution="landscape"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script>
 <style>{fonts}{css}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="1920" data-height="1080">
 {chr(10).join(hs)}

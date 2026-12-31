@@ -94,7 +94,7 @@ fonts = open(os.path.join(HERE, 'assets/fonts/m.css')).read()
 css = open(os.path.join(HERE, 'style.css')).read()
 html = f'''<!doctype html>
 <html lang="hi" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/gsap.min.js"></script>
 <style>{fonts}{css}</style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{L}" data-width="1080" data-height="1920">
 <video id="vid" class="clip" src="assets/main.mp4" data-start="0" data-duration="{L}" muted playsinline></video>
