@@ -78,6 +78,11 @@ chips((35.4, 36.2, 37.2), 38.6, ['\U0001f516 SAVE karo', '\U0001f4e4 SHARE karo'
 card(41.9, 46.16, '<div class="row1">%s<div><div class="t2">COMMENT KARO</div><div class="t1">\u201cI AM READY\u201d</div></div></div><div class="sep"></div><div class="fbtn" id="fb">\u2795 FOLLOW</div>' % IMG('speech_balloon', 84), w=500)
 ft('#fb', '{opacity:0,scale:0.7}', '{opacity:1,scale:1,duration:0.4,ease:"back.out(2.2)"}', 44.2); SFX.append((44.2, 'pop'))
 
+# v2 (user request): no pop-up cards/chips, no stickers/icons, no sound effects. Keep captions + big words only.
+import re as _re
+H[:] = [h for h in H if _re.match(r'<div id="(cp|bg)\d+"', h)]
+J[:] = [j for j in J if not _re.search(r'#(bi|ch|cd|g|h|fb)\d', j)]
+SFX.clear()
 json.dump(sorted(SFX), open(os.path.join(HERE, 'sfx.json'), 'w'))
 fonts = open(os.path.join(HERE, 'assets/fonts/m.css')).read()
 css = open(os.path.join(HERE, '../2026-12-31-2027-video/style.css')).read() + '\n.fbtn{display:inline-block;padding:12px 26px;border-radius:12px;background:#E5121B;color:#fff;font-weight:800;font-size:30px;letter-spacing:.05em}\n.bigw{top:22px}\n'
