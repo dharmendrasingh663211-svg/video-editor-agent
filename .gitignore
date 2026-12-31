@@ -12,3 +12,4 @@ node_modules/
 front_p*.html
 back/index.html
 work-*/
+__pycache__/
