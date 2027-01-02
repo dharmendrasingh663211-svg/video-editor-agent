@@ -1,0 +1,23 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1920px; height:1080px; background:transparent; overflow:hidden; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:transparent; }
+.clip { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+
+/* captions (same as the earlier reels) */
+.capw { position:absolute; left:0; top:930px; width:1920px; text-align:center; }
+.cap { display:inline-block; padding:12px 30px 13px; border-radius:18px; background:rgba(12,12,12,0.92);
+  font-family:"Montserrat",sans-serif; font-weight:800; font-size:48px; line-height:1.15; color:#fff; white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+.cap b { color:#FFE135; font-weight:800; }
+
+/* right-side step panel */
+.side { position:absolute; left:1440px; top:120px; width:440px; padding:28px 28px 22px; border-radius:26px;
+  background:rgba(12,12,14,0.72); border:1.5px solid rgba(255,255,255,0.16); box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  color:#fff; font-family:"Montserrat",sans-serif; }
+.lab { display:inline-block; padding:6px 14px; border-radius:999px; background:#FF7A1A; color:#fff; font-weight:800; font-size:18px; letter-spacing:0.18em; }
+.hd { font-family:"Anton",sans-serif; font-size:46px; line-height:1.05; letter-spacing:0.01em; margin:14px 0 16px; }
+.items { display:flex; flex-direction:column; gap:10px; }
+.it { display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:14px; background:#fff; color:#1c1c1c; opacity:0; }
+.num { flex:none; width:38px; height:38px; border-radius:50%; background:#FF7A1A; color:#fff; font-weight:800; font-size:17px;
+  display:flex; align-items:center; justify-content:center; }
+.tx { font-weight:700; font-size:24px; line-height:1.15; }
