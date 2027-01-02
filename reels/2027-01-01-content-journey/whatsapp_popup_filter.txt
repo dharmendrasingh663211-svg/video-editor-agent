@@ -1,0 +1,6 @@
+[1:v]format=rgba,fade=t=in:st=460.5:d=0.4:alpha=1,fade=t=out:st=511.6:d=0.4:alpha=1[w1];
+[2:v]format=rgba,fade=t=in:st=532.2:d=0.4:alpha=1[w2];
+[w1][w2]overlay=format=auto,format=rgba,split[c][a];
+[c]format=gbrpf32le,zscale=tin=iec61966-2-1:pin=bt709:min=gbr:t=arib-std-b67:p=bt2020:m=bt2020nc:npl=260,format=yuv444p10le[cc];
+[a]alphaextract,format=gray10le[aa];[cc][aa]alphamerge[o];
+[0:v]format=yuv420p10le[b];[b][o]overlay=format=yuv420p10:shortest=1[v]
